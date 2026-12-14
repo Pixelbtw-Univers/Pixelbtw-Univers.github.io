@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ярослав — карточки WB и Ozon, которые продают</title>
+<meta name="description" content="Дизайн карточек для Wildberries и Ozon. Бесплатный разбор вашей карточки, первый слайд — 400 ₽ первым 10 клиентам. Пишите в Telegram: @foreverest_Young">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!--
+  V.S.D. portfolio+price landing, v2 (lean).
+  IMAGES: ../Портфолио/*.jpg локально. Для GitHub Pages — скопировать в img/ рядом.
+-->
+<style>
+  :root{--bg:#060b18;--bg2:#0a1226;--card:#0e1830;--line:#22345e;--text:#eef3ff;--muted:#b3c4e6;--blue:#1e9bff;--blueD:#0b5cb0;--radius:18px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(6,11,24,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:16px}
+  .logo{font-weight:800}
+  .logo span{color:var(--blue)}
+  nav{display:flex;gap:20px;font-size:15px}
+  nav a{color:var(--muted)} nav a:hover{color:var(--text)}
+  .btn{display:inline-block;background:linear-gradient(180deg,#1273cc,var(--blueD));color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn.small{padding:9px 16px;font-size:14px}
+  /* hero */
+  .hero{padding:54px 0 44px;background:radial-gradient(900px 460px at 88% -10%,rgba(30,155,255,.16),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:0 0 16px}
+  h1 .hl{color:var(--blue)}
+  .lead{color:var(--muted);font-size:18px;max-width:520px;margin:0}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .hero-img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+  .note{color:var(--muted);font-size:14px;margin-top:16px}
+  .note b{color:var(--text)}
+  section{padding:60px 0}
+  h2{font-size:clamp(25px,3.4vw,36px);margin:0 0 8px}
+  .sub{color:var(--muted);max-width:620px;margin:0 0 28px}
+  /* featured cases */
+  .work{display:grid;grid-template-columns:340px 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px;align-items:start}
+  .work img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;cursor:pointer}
+  .work h3{margin:4px 0 12px;font-size:21px}
+  .work dl{margin:0;display:grid;gap:12px}
+  .work dt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+  .work dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .work dd b{color:var(--text)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--blueD);border-radius:999px;padding:4px 11px;margin-bottom:8px}
+  /* prices (compact) */
+  .tariffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;align-items:start}
+  .tariff{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .tariff.hot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 18px 44px rgba(0,0,0,.5)}
+  .tariff .tag2{position:absolute;top:-13px;left:22px;background:var(--blueD);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+  .t-name{font-size:19px;font-weight:800}
+  .t-days{color:var(--muted);font-size:14px;float:right}
+  .t-price{font-size:36px;font-weight:900;color:var(--blue);margin:8px 0 2px}
+  .t-price .old{font-size:17px;color:var(--muted);text-decoration:line-through;font-weight:600}
+  .t-note{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .tariff ul{list-style:none;margin:0 0 20px;padding:0}
+  .tariff li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .tariff li:last-child{border-bottom:0}
+  .tariff li::before{content:"✓ ";color:var(--blue);font-weight:800}
+  .extras{color:var(--muted);font-size:15px;margin-top:16px}
+  .extras b{color:var(--text)}
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+  .about-grid ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+  .about-grid li{margin-bottom:8px}
+  .about-grid li b{color:var(--text)}
+  .status{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;height:fit-content}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#35d07f;margin-right:8px}
+  /* faq/final */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted)}
+  .final{background:linear-gradient(135deg,#0b2a52,#081a38);border:1px solid var(--line);border-radius:24px;padding:40px;text-align:center;margin-top:34px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  dialog{background:#0b1224;color:var(--text);border:1px solid var(--line);border-radius:18px;padding:14px;max-width:min(92vw,560px)}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  dialog img{width:100%;border-radius:10px;display:block}
+  dialog .cap{padding:10px 6px 2px;color:var(--muted);font-size:14px;text-align:center}
+  @media (max-width:820px){
+    .hero-grid,.work,.about-grid{grid-template-columns:1fr}
+    nav{display:none}
+    .final{padding:30px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">V.S.D. <span>|</span> Ярослав</div>
+    <nav>
+      <a href="#works">Работы</a>
+      <a href="#prices">Цены</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="btn small" href="https://t.me/foreverest_Young" target="_blank" rel="noopener">Бесплатный разбор</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Карточки для WB и Ozon, которые <span class="hl">продают</span></h1>
+      <p class="lead">Первый экран решает за 3 секунды: понятно ли покупателю, что это и чем вы лучше конкурентов. Строю карточку вокруг одной сильной выгоды — и проверяю это в выдаче рядом с конкурентами.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#works">Смотреть работы</a>
+        <a class="btn ghost" href="https://t.me/foreverest_Young" target="_blank" rel="noopener">Связаться в Telegram</a>
+      </div>
+      <p class="note"><b>400 ₽</b> — первый слайд первым 10 клиентам · правки включены · разбор карточки бесплатно</p>
+    </div>
+    <img class="hero-img" src="img/hero.jpg" alt="Дизайн карточек для маркетплейсов — примеры работ">
+  </div>
+</div>
+
+<section id="works">
+  <div class="wrap">
+    <h2>Избранные работы</h2>
+    <p class="sub">Сильнейшие работы вместо витрины из всего портфолио: сначала реальные ТЗ клиентов, потом концепты. Клик по картинке — крупнее.</p>
+
+    <article class="work">
+      <img src="img/easycharge.png" alt="Повербанк EasyCharge — карточка товара">
+      <div>
+        <span class="tag">Техника · ТЗ клиента</span>
+        <h3>Повербанк EasyCharge</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Продающая карточка портативного аккумулятора по ТЗ клиента: в нише, где все показывают «чёрную коробочку» одинаково.</dd></div>
+          <div><dt>Что сделал</dt><dd>Заголовок-выгода «Энергия всегда с тобой», товар крупно по диагонали, три сценария использования иконками: зарядка в дороге, компактный корпус, удобно брать с собой.</dd></div>
+          <div><dt>Результат</dt><dd>Готовый первый слайд по ТЗ клиента, формат 1200×1600 под WB и Ozon.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="work">
+      <img src="img/timberland.png" alt="Ботинки Timberland — редизайн карточки">
+      <div>
+        <span class="tag">Обувь · редизайн «до/после»</span>
+        <h3>Ботинки Timberland</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Пересобрать скучную карточку обуви в продающую: без «белого фона и пары строк характеристик».</dd></div>
+          <div><dt>Что сделал</dt><dd>Сценарий носки вместо каталога: лес, брёвна, тёплый свет. Ключевые выгоды — иконками: кожа, защита от влаги, размерный ряд 36–46.</dd></div>
+          <div><dt>Результат</dt><dd>Карточка выглядит как сцена из жизни, а не фото товара: «после» заметно сильнее исходного «до».</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="work">
+      <img src="img/gan.png" alt="GaN-зарядка 65 Вт — карточка товара">
+      <div>
+        <span class="tag">Техника · серия слайдов</span>
+        <h3>GaN-зарядка 65 Вт</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Показать мощное и компактное устройство так, чтобы мощность (65 Вт) и порты считывались с миниатюры в выдаче.</dd></div>
+          <div><dt>Что сделал</dt><dd>Крупный плакат «65 Вт в одном устройстве», порты подписаны прямо на фото (USB-C, 2×USB-A), внизу — три выгоды: быстрая зарядка, технология GaN, защита устройств.</dd></div>
+          <div><dt>Результат</dt><dd>Первый слайд из серии: вся карточка собрана в едином стиле, формат 1200×1600 под WB и Ozon.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="work">
+      <img src="img/iphone.jpg" alt="iPhone 17 Pro — карточка товара">
+      <div>
+        <span class="tag">Техника · концепт</span>
+        <h3>iPhone 17 Pro</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Учебный концепт премиальной техники: за 3 секунды показать флагман и его отличия от соседних карточек в выдаче.</dd></div>
+          <div><dt>Что сделал</dt><dd>Проанализировал выдачу конкурентов, вынес главное отличие в первый экран, характеристики — блоками, чтобы читались с превью на телефоне.</dd></div>
+          <div><dt>Результат</dt><dd>Готовый первый слайд 1200×1600 под WB и Ozon, проверен «примеркой в выдаче».</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="work">
+      <img src="img/airpods.jpg" alt="AirPods 5 — карточка товара">
+      <div>
+        <span class="tag">Техника · концепт</span>
+        <h3>AirPods 5</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Карточка наушников в перегретой нише: чем отличаться, когда половина выдачи выглядит одинаково.</dd></div>
+          <div><dt>Что сделал</dt><dd>Собрал характеристики в читаемые блоки (ANC, Bluetooth, защита), товар — крупно справа, выгода слева. Ничего лишнего на первом экране.</dd></div>
+          <div><dt>Результат</dt><dd>Первый экран считывается с миниатюры в выдаче; формат готов к WB/Ozon.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="work">
+      <img src="img/knives.jpg" alt="Набор ножей — карточка товара">
+      <div>
+        <span class="tag">Кухня · концепт</span>
+        <h3>Набор ножей</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Показать комплектность товара с первого взгляда: покупатель должен понять, сколько предметов и из чего они сделаны.</dd></div>
+          <div><dt>Что сделал</dt><dd>Вынес состав набора и материал на первый экран, расставил акценты на долговечности и покрытии — частые вопросы покупателей этой ниши.</dd></div>
+          <div><dt>Результат</dt><dd>Карточка отвечает на главные вопросы до клика; размер 1200×1600 под обе площадки.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="work">
+      <img src="img/pasta.jpg" alt="Ореховая паста — карточка товара">
+      <div>
+        <span class="tag">Еда · концепт</span>
+        <h3>Ореховая паста</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Продуктовая карточка: покупателей еды в первую очередь интересует состав и натуральность.</dd></div>
+          <div><dt>Что сделал</dt><dd>Поставил «100% натуральный» и вес крупно, собрал тёплую аппетитную подачу вокруг банки — без перегруза текстом.</dd></div>
+          <div><dt>Результат</dt><dd>Первый экран продаёт состав, а не только картинку; готов к загрузке в WB/Ozon.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="work">
+      <img src="img/tobacco.jpg" alt="Tobacco Vanille — карточка товара">
+      <div>
+        <span class="tag">Косметика · концепт</span>
+        <h3>Tobacco Vanille</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Премиальный продукт в косметике: карточка должна выглядеть дорого уже в маленькой миниатюре выдачи.</dd></div>
+          <div><dt>Что сделал</dt><dd>Собрал тёмную премиальную подачу, флакон — главный объект, минимум текста на первом экране.</dd></div>
+          <div><dt>Результат</dt><dd>Сильный визуальный якорь в выдаче среди светлых конкурентов; формат 1200×1600.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="prices" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Цены</h2>
+    <p class="sub">Без звёздочек: первым 10 клиентам — 400 ₽ за слайд, далее 700–800 ₽. Правки уже включены.</p>
+    <div class="tariffs">
+      <div class="tariff">
+        <div class="t-name">Обложка</div><div class="t-days">1–2 дня</div>
+        <div class="t-price">400 ₽ <span class="old">700–800 ₽</span></div>
+        <div class="t-note">Титульный слайд, который выделит товар в выдаче.</div>
+        <ul>
+          <li>1 титульный слайд</li>
+          <li>Анализ конкурентов</li>
+          <li>Примерка в выдаче</li>
+          <li>Правки включены</li>
+        </ul>
+        <a class="btn" href="https://t.me/foreverest_Young" target="_blank" rel="noopener" style="display:block;text-align:center">Заказать</a>
+      </div>
+      <div class="tariff hot">
+        <div class="tag2">Выбор селлеров</div>
+        <div class="t-name">Стандарт</div><div class="t-days">3 дня</div>
+        <div class="t-price">2 000 ₽ <span class="old">3 500 ₽</span></div>
+        <div class="t-note">Пакет из 5 слайдов: готовая воронка для продаж. Цена слева — первым 10 клиентам.</div>
+        <ul>
+          <li>Титульный + 4 слайда</li>
+          <li>Анализ конкурентов</li>
+          <li>Графическая воронка</li>
+          <li>Примерка в выдаче</li>
+          <li>Правки включены</li>
+        </ul>
+        <a class="btn" href="https://t.me/foreverest_Young" target="_blank" rel="noopener" style="display:block;text-align:center">Заказать</a>
+      </div>
+      <div class="tariff">
+        <div class="t-name">Тест CTR</div><div class="t-days">3 дня</div>
+        <div class="t-price">1 200 ₽ <span class="old">2 100 ₽</span></div>
+        <div class="t-note">3 гипотезы первого экрана — проверяем, что заходит покупателю.</div>
+        <ul>
+          <li>3 варианта обложки</li>
+          <li>Разработка гипотез</li>
+          <li>Анализ конкурентов</li>
+          <li>Правки включены</li>
+        </ul>
+        <a class="btn" href="https://t.me/foreverest_Young" target="_blank" rel="noopener" style="display:block;text-align:center">Заказать</a>
+      </div>
+    </div>
+    <p class="extras">Дополнительно: <b>замена товара — 50%</b> от бюджета заказа · <b>видеообложка — +50%</b> к титульному слайду · <b>консультация и разбор — бесплатно</b>.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>Обо мне</h2>
+      <p class="sub" style="margin-bottom:0">Я Ярослав, делаю карточки для WB и Ozon. Работаю без воды: сначала смотрю вашу нишу и конкурентов, потом собираю первый экран вокруг одной выгоды.</p>
+      <ul>
+        <li><b>Подход:</b> первый экран отвечает за 3 секунды — что это и почему лучше.</li>
+        <li><b>Формат:</b> удалённо, правки включены в цену до вашего «ок».</li>
+        <li><b>Площадки:</b> Wildberries, Ozon, Яндекс Маркет; формат 1200×1600.</li>
+        <li><b>Честно:</b> не обещаю цифр, которых нет, — показываю работы и процесс.</li>
+      </ul>
+    </div>
+    <div class="status" id="contact">
+      <h3 style="margin:0 0 10px">Статус</h3>
+      <p style="margin:0 0 6px"><span class="dot"></span><b>Свободен для проектов</b></p>
+      <p style="color:var(--muted);margin:0 0 18px;font-size:15px">Беру первых клиентов по 400 ₽ за слайд (мест осталось меньше 10). Напишите «разбор» + ссылку на карточку — отвечу сам, без ботов.</p>
+      <p style="margin:0 0 20px">Telegram: <a href="https://t.me/foreverest_Young" target="_blank" rel="noopener"><b>@foreverest_Young</b></a></p>
+      <a class="btn" href="https://t.me/foreverest_Young" target="_blank" rel="noopener" style="display:block;text-align:center">Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>А результат точно будет?</summary><p>Не обещаю цифры, которых нет. Обещаю честный первый экран и правки до «ок». Когда появятся реальные заказы — покажу цифры со скринами статистики.</p></details>
+    <details><summary>А если не понравится?</summary><p>Правки бесплатны и включены в стоимость. Не заходит вариант — обсудим, что чинить, и найдём рабочий.</p></details>
+    <details><summary>Какие сроки?</summary><p>Обложка — 1–2 дня, пакеты «Стандарт» и «Тест CTR» — около 3 дней. Точный срок называю после разбора задачи.</p></details>
+    <div class="final">
+      <h2>Начнём с бесплатного разбора</h2>
+      <p style="color:var(--muted);max-width:520px;margin:0 auto 24px">Напишите «разбор» + ссылку на вашу карточку в Telegram — верну 2–3 конкретные точки, где она теряет клики.</p>
+      <a class="btn" href="https://t.me/foreverest_Young" target="_blank" rel="noopener">Написать @foreverest_Young</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>V.S.D. — Visual Solutions Department · Ярослав</div>
+    <div>Telegram: <a href="https://t.me/foreverest_Young" target="_blank" rel="noopener">@foreverest_Young</a></div>
+    <div>WB · Ozon · Яндекс Маркет</div>
+  </div>
+</footer>
+
+<dialog id="lightbox">
+  <img id="lbImg" src="img/iphone.jpg" alt="">
+  <div class="cap" id="lbCap"></div>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  document.querySelectorAll('.work img').forEach(img => img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    lbCap.textContent = img.alt;
+    dlg.showModal();
+  }));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>
